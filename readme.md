@@ -40,6 +40,12 @@ kubectl get svc -n argocd argocd-server
 kubectl create -f argocd-local-setup.yaml
 ```
 
+### 7. Restart affected components
+```bash
+kubectl rollout restart deployment argocd-server -n argocd
+kubectl rollout restart deployment argocd-repo-server -n argocd
+```
+
 ## Retrieving Admin Password
 
 ### For Linux/macOS:
@@ -62,7 +68,7 @@ argocd login localhost:8083 --username admin --password $(kubectl -n argocd get 
 ## Accessing the ArgoCD Web UI
 
 After completing the setup, you can access the ArgoCD web UI:
-- If using port-forwarding: https://localhost:8080
+- If using port-forwarding: https://<nodeIp>:8080
 - If using LoadBalancer: Use the external IP from `kubectl get svc -n argocd argocd-server`
 - If using NodePort: Use any node IP with the assigned NodePort
 
@@ -78,5 +84,6 @@ Default credentials:
 ## Files Needed
 - argocd-namespace.yaml
 - argocd-local-setup.yaml
+
 
 Make sure these files are in your current directory before running the commands.
